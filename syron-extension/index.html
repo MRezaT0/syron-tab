@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background: sumi-e artwork -->
+  <div class="bg-art"></div>
+  <div class="bg-overlay"></div>
+  <canvas id="leaves" class="bg-leaves"></canvas>
+  <div class="bg-vignette"></div>
+
+  <div class="app">
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar">
+      <div class="side-logo">サ</div>
+
+      <button class="side-btn active" title="Dashboard" data-act="home">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button class="side-btn" title="Syron" data-act="core">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+      </button>
+      <button class="side-btn" title="Calendar" data-url="https://calendar.google.com">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </button>
+      <button class="side-btn" title="Email" data-url="https://mail.google.com">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+      </button>
+      <button class="side-btn" title="GitHub" data-url="https://github.com">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </button>
+      <button class="side-btn" title="Browser" data-url="https://google.com">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+      </button>
+
+      <div class="side-spacer"></div>
+
+      <button class="side-btn" title="Settings" data-url="chrome://settings">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>
+      </button>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar fade-in" style="--delay:.05s">
+        <div class="greet">
+          <div class="g-small" id="greet-small">おはよう · GOOD MORNING</div>
+          <div class="g-name">MohammadReza</div>
+        </div>
+
+        <div class="search glass" id="search-trigger">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search anything... Apps, files, AI, commands..." autocomplete="off" spellcheck="false"/>
+          <span class="kbd">⌘K</span>
+        </div>
+
+        <div class="tray">
+          <span class="tray-weather">☼ 24°C</span>
+          <span class="tray-time" id="tray-time">08:04</span>
+          <div class="avatar">M</div>
+        </div>
+      </header>
+
+      <!-- 3-column grid -->
+      <div class="grid">
+        <!-- ===== Left column ===== -->
+        <section class="col-left">
+          <div class="card ai-card glass fade-in" style="--delay:.15s">
+            <div class="ai-head">
+              <div class="ai-orb">禅</div>
+              <div>
+                <div class="ai-title">How can I help today?</div>
+                <div class="ai-sub">Syron is listening</div>
+              </div>
+              <span class="ai-online" id="ai-online"><i></i>Online</span>
+              <button class="ai-key-btn" id="ai-key-btn" title="Set Anthropic API key">⚙</button>
+            </div>
+
+            <div class="ai-key-setup" id="ai-key-setup">
+              <div class="ai-key-note">Optional: override the API key from ai-config.js. Saved only in your browser (localStorage) and sent only to your configured endpoint.</div>
+              <div class="ai-key-row">
+                <input id="ai-key-input" type="password" placeholder="your API key..." autocomplete="off" spellcheck="false"/>
+                <button class="btn primary" id="ai-key-save">Save</button>
+              </div>
+            </div>
+
+            <div class="ai-chat" id="ai-chat"></div>
+
+            <div class="ai-input-row">
+              <input type="text" id="ai-input" placeholder="Ask me anything..." autocomplete="off" spellcheck="false"/>
+              <button class="ai-mic" id="ai-mic" title="Voice">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </button>
+            </div>
+            <div class="ai-chips">
+              <button class="chip" data-q="Summarize today's progress">◷ Summarize today's progress</button>
+              <button class="chip" data-q="Generate project report">▤ Generate project report</button>
+              <button class="chip" data-q="Optimize my schedule">▦ Optimize my schedule</button>
+            </div>
+          </div>
+
+          <div class="card glass fade-in" style="--delay:.25s">
+            <div class="card-head"><span>Today's Tasks</span><a class="card-link" href="#" id="tasks-clear">Clear done</a></div>
+            <ul class="task-list" id="task-list"></ul>
+            <div class="task-add">
+              <input id="task-input" placeholder="＋  Add a task, press Enter..." autocomplete="off" spellcheck="false"/>
+            </div>
+          </div>
+
+          <div class="card glass fade-in" style="--delay:.35s">
+            <div class="card-head"><span>Upcoming Events</span><a class="card-link" href="https://calendar.google.com" target="_blank" rel="noopener">Calendar</a></div>
+            <ul class="event-list">
+              <li class="event" data-url="https://calendar.google.com"><span class="e-date">10<em>AM</em></span><div><b>Team Standup</b><small>Daily sync · 15 min</small></div></li>
+              <li class="event" data-url="https://calendar.google.com"><span class="e-date">2<em>PM</em></span><div><b>Design Review</b><small>Syron UI · 45 min</small></div></li>
+              <li class="event" data-url="https://calendar.google.com"><span class="e-date">4<em>PM</em></span><div><b>1:1 with Manager</b><small>Weekly check-in · 30 min</small></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== Center column: open art window + clock ===== -->
+        <section class="col-center">
+          <div class="art-stage fade-in" id="art-stage" style="--delay:.1s">
+            <div class="art-clock">
+              <div class="clock-big" id="clock-big">08:04</div>
+              <div class="clock-date" id="clock-date">Wednesday, July 15</div>
+            </div>
+            <div class="art-caption"><i></i>SYRON · 静寂 · SERENITY</div>
+          </div>
+
+          <div class="qa-head fade-in" style="--delay:.2s">
+            <span>QUICK ACTIONS</span>
+            <small>hover a card to edit ✎</small>
+          </div>
+          <div class="quick-grid fade-in" id="quick-grid" style="--delay:.25s"></div>
+        </section>
+
+        <!-- ===== Right column ===== -->
+        <section class="col-right">
+          <div class="card quote-card glass fade-in" style="--delay:.15s">
+            <div class="quote-jp">七転び八起き</div>
+            <div class="quote-en">Fall seven times, rise eight.</div>
+          </div>
+
+          <div class="card glass fade-in" style="--delay:.25s">
+            <div class="card-head"><span>SYSTEM</span></div>
+            <div class="sys-row"><span class="sys-name">CPU</span><span class="sys-bar"><i id="bar-cpu" style="width:34%;--c:#E04A45"></i></span><span class="sys-val" id="w-cpu">34%</span></div>
+            <div class="sys-row"><span class="sys-name">RAM</span><span class="sys-bar"><i id="bar-ram" style="width:62%;--c:#C9302B"></i></span><span class="sys-val" id="w-ram">62%</span></div>
+            <div class="sys-row"><span class="sys-name">GPU</span><span class="sys-bar"><i id="bar-gpu" style="width:18%;--c:#8E8E8E"></i></span><span class="sys-val" id="w-gpu">18%</span></div>
+            <div class="sys-row"><span class="sys-name">NET</span><span class="sys-bar"><i id="bar-net" style="width:60%;--c:#D9D9D9"></i></span><span class="sys-val" id="w-net">245</span></div>
+            <div class="sys-row"><span class="sys-name">BAT</span><span class="sys-bar"><i id="bar-bat" style="width:87%;--c:#C9A227"></i></span><span class="sys-val" id="w-bat">87%</span></div>
+          </div>
+
+          <div class="card weather-card glass fade-in" style="--delay:.35s">
+            <div class="card-head"><span>WEATHER</span></div>
+            <div class="weather-row">
+              <span class="weather-icon">☀</span>
+              <div><b>24°C</b><small>Sunny · Tehran</small></div>
+            </div>
+          </div>
+
+          <div class="card glass fade-in" style="--delay:.45s">
+            <div class="card-head"><span>NOW PLAYING</span></div>
+            <div class="music-row" id="m-row" title="Open on YouTube">
+              <span class="music-art" id="m-art">♫</span>
+              <div class="music-meta"><b id="m-title">Merry-Go-Round of Life</b><small id="m-artist">Joe Hisaishi</small></div>
+            </div>
+            <div class="music-controls">
+              <button class="m-btn" id="m-prev">⏮</button>
+              <button class="m-btn m-play" id="m-play">▶</button>
+              <button class="m-btn" id="m-next">⏭</button>
+            </div>
+            <div class="music-progress"><i id="m-bar"></i></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock -->
+  <nav class="dock glass fade-in-cx" id="dock" style="--delay:.5s"></nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Edit shortcut modal -->
+  <div class="modal-overlay" id="qa-modal">
+    <div class="modal glass">
+      <h3>Edit Shortcut</h3>
+      <label class="field">Name<input id="qa-name" autocomplete="off" spellcheck="false" placeholder="YouTube"/></label>
+      <label class="field">Subtitle<input id="qa-sub" autocomplete="off" spellcheck="false" placeholder="Videos"/></label>
+      <label class="field">URL<input id="qa-url" autocomplete="off" spellcheck="false" placeholder="https://youtube.com"/></label>
+      <label class="field">Fallback icon (emoji, for chrome:// pages)<input id="qa-icon" maxlength="3" autocomplete="off" placeholder="▶"/></label>
+      <div class="field"><span class="field-label">Accent color</span><div class="swatches" id="qa-swatches"></div></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="qa-reset">Reset all</button>
+        <span style="flex:1"></span>
+        <button class="btn ghost" id="qa-cancel">Cancel</button>
+        <button class="btn primary" id="qa-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette-overlay" id="palette-overlay">
+    <div class="palette glass" role="dialog" aria-modal="true">
+      <div class="palette-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="palette-input" placeholder="Ask Syron or type a command..." autocomplete="off" spellcheck="false"/>
+        <span class="kbd">esc</span>
+      </div>
+      <ul class="palette-list" id="palette-list"></ul>
+    </div>
+  </div>
+
+  <!-- optional private AI config; if the file doesn't exist the AI card is simply disabled -->
+  <script src="ai-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

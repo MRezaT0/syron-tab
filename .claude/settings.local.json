@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import json; json.load\\(open\\('manifest.json'\\)\\); print\\('manifest OK'\\)\")",
+      "Bash(node -c app.js)",
+      "Bash(cd \"C:\\\\Users\\\\lotus\\\\Desktop\\\\Syron tab claude\" && cp \"C:\\\\Users\\\\lotus\\\\Downloads\\\\japan-artistic-5120x2880-25406.jpg\" bg.jpg && ls -la bg.jpg)",
+      "Bash(powershell -NoProfile -Command ' *)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "WebFetch(domain:freemodel.dev)",
+      "WebSearch",
+      "WebFetch(domain:dev.to)",
+      "Bash(curl -s -X POST https://cc.freemodel.dev/v1/messages -H 'content-type: application/json' -H 'x-api-key: fe_oa_7205ecec3a4a90e4b89684f2cb1dc7ade4d631ea1f2fff4e' -H 'anthropic-version: 2023-06-01' -d '{\"model\":\"claude-opus-4-8\",\"max_tokens\":64,\"messages\":[{\"role\":\"user\",\"content\":\"Say hi in 3 words\"}]}')",
+      "Bash(curl -s -X POST https://api.freemodel.dev/v1/chat/completions -H 'content-type: application/json' -H 'Authorization: Bearer fe_oa_7205ecec3a4a90e4b89684f2cb1dc7ade4d631ea1f2fff4e' -d '{\"model\":\"gpt-5.5\",\"max_tokens\":64,\"messages\":[{\"role\":\"user\",\"content\":\"Say hi in 3 words\"}]}')",
+      "Bash(curl -s https://api.freemodel.dev/v1/models -H 'Authorization: Bearer fe_oa_7205ecec3a4a90e4b89684f2cb1dc7ade4d631ea1f2fff4e')",
+      "Bash(curl -s -i -X OPTIONS https://api.freemodel.dev/v1/chat/completions -H 'Origin: chrome-extension://abcdefg' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type')",
+      "Bash(curl -s -N -X POST https://api.freemodel.dev/v1/chat/completions -H 'content-type: application/json' -H 'Authorization: Bearer fe_oa_7205ecec3a4a90e4b89684f2cb1dc7ade4d631ea1f2fff4e' -d '{\"model\":\"gpt-5.5\",\"max_tokens\":32,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"count 1 to 3\"}]}')",
+      "Bash(node -c ai-config.js)",
+      "Bash(node -c ai-config.example.js)",
+      "Bash(taskkill //PID 1712 //F)"
+    ]
+  }
+}

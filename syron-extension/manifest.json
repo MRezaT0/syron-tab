@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Syron",
+  "version": "1.1.0",
+  "description": "Syron — Sumi-e AI new tab. A Japanese ink-painting dashboard with an AI assistant.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ]
+}

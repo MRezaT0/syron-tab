@@ -1,0 +1,7 @@
+# Private API config — never commit your key
+ai-config.js
+syron-extension/ai-config.js
+
+# OS junk
+.DS_Store
+Thumbs.db
